@@ -144,6 +144,7 @@ export class ControlsHud {
     const brandGroup = el('div', 'brand-group');
     const titleEl = el('h1', 'app-title', t.appTitle);
     this.stageBadgeEl = el('span', 'stage-tag', initialStageLoc.title);
+    this.stageBadgeEl.title = initialStageLoc.title;
     brandGroup.append(titleEl, this.stageBadgeEl);
 
     const strip = el('div', 'telemetry-strip');
@@ -320,7 +321,9 @@ export class ControlsHud {
     const helmCluster = el('div', 'helm-cluster');
     this.thrusterRowEl = el('div', 'thruster-row');
     const btPortBtn = el('button', 'thruster-btn', t.bowPortBtn);
+    btPortBtn.title = t.bowPortBtn;
     const btStbdBtn = el('button', 'thruster-btn', t.bowStbdBtn);
+    btStbdBtn.title = t.bowStbdBtn;
     this.wireHoldButton(btPortBtn, -1);
     this.wireHoldButton(btStbdBtn, 1);
     this.thrusterRowEl.append(btPortBtn, btStbdBtn);
@@ -448,6 +451,7 @@ export class ControlsHud {
   public setCurrentStageMeta(title: string, briefing: string, stageRef?: CampaignStage): void {
     if (stageRef) this.currentStage = stageRef;
     this.stageBadgeEl.textContent = title;
+    this.stageBadgeEl.title = title;
     this.briefingEl.textContent = briefing;
   }
 
@@ -574,7 +578,7 @@ export class ControlsHud {
     }
 
     // Show/hide Bow Thruster rocker for 8m Cruiser
-    this.thrusterRowEl.style.display = snap.vesselSpec.hasBowThruster ? 'flex' : 'none';
+    this.thrusterRowEl.style.display = snap.vesselSpec.hasBowThruster ? '' : 'none';
 
     // Update Fender Rig Active Pill
     for (const [mode, buttonEl] of this.rigBtns.entries()) {
